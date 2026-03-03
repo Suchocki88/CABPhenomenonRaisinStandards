@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Standards Alignment - Raisins & Osmosis (Chapter 4)</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      line-height: 1.6;
+      background-color: #f5f5f5;
+      color: #333;
+    }
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      background: white;
+      height: 1600px;
+      overflow-y: auto;
+    }
+    .header {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 40px 30px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+    .header h1 {
+      margin: 0 0 10px 0;
+      font-size: 2.2em;
+    }
+    .header .subtitle {
+      font-size: 1.1em;
+      opacity: 0.95;
+      margin-bottom: 5px;
+    }
+    .header .lesson-info {
+      font-size: 0.95em;
+      opacity: 0.9;
+      font-style: italic;
+    }
+    .content { padding: 30px; }
+    .intro {
+      background: #e8f4f8;
+      padding: 20px;
+      border-radius: 8px;
+      border-left: 4px solid #2196F3;
+      margin-bottom: 30px;
+    }
+    .standards-selector {
+      margin-bottom: 30px;
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    .standards-selector label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 10px;
+      color: #667eea;
+      font-size: 1.1em;
+    }
+    .standards-selector select {
+      width: 100%;
+      padding: 12px;
+      font-size: 1em;
+      border: 2px solid #667eea;
+      border-radius: 5px;
+      background: white;
+      cursor: pointer;
+      transition: border-color 0.3s;
+    }
+    .standards-selector select:hover { border-color: #764ba2; }
+    .standards-selector select:focus {
+      outline: none;
+      border-color: #764ba2;
+      box-shadow: 0 0 0 3px rgba(118, 75, 162, 0.1);
+    }
+    .standards-content { display: none; animation: fadeIn 0.3s; }
+    .standards-content.active { display: block; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .standard-section {
+      background: white;
+      padding: 25px;
+      margin-bottom: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+      border-left: 4px solid #667eea;
+    }
+    .standard-section h2 {
+      color: #667eea;
+      margin-bottom: 15px;
+      font-size: 1.5em;
+    }
+    .standard-section h3 {
+      color: #764ba2;
+      margin-top: 20px;
+      margin-bottom: 10px;
+      font-size: 1.2em;
+    }
+    .standard-item {
+      background: #f9f9f9;
+      padding: 15px;
+      margin: 10px 0;
+      border-radius: 5px;
+      border-left: 3px solid #9c27b0;
+    }
+    .standard-code {
+      font-weight: 600;
+      color: #764ba2;
+      font-family: 'Courier New', monospace;
+    }
+    .standard-description { margin-top: 8px; color: #555; }
+    .alignment-note {
+      background: #fff3e0;
+      padding: 15px;
+      border-radius: 5px;
+      border-left: 4px solid #ff9800;
+      margin-top: 15px;
+      font-style: italic;
+    }
+    .lesson-mapping {
+      background: #e8f5e9;
+      padding: 15px;
+      border-radius: 5px;
+      margin-top: 10px;
+    }
+    .lesson-mapping strong { color: #2e7d32; }
+    ul { margin: 10px 0; padding-left: 25px; }
+    li { margin: 8px 0; }
+    .print-button {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background: #667eea;
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 1em;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+      z-index: 1000;
+    }
+    .print-button:hover { background: #764ba2; }
+    @media print {
+      .print-button, .standards-selector { display: none; }
+      .standards-content { display: block !important; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>State Standards Alignment</h1>
+      <div class="subtitle">Phenomenon Lab: Raisins & Osmosis</div>
+      <div class="lesson-info">Chapter 4 | Cell Membranes, Diffusion & Osmosis | 20–30 minutes</div>
+    </div>
+
+    <button class="print-button" onclick="window.print()">🖨️ Print Standards</button>
+
+    <div class="content">
+      <div class="intro">
+        <p>
+          This phenomenon-based investigation supports students in explaining <strong>net water movement</strong> across a membrane using
+          <strong>osmosis</strong>, <strong>solute concentration</strong>, and <strong>concentration gradients</strong>. Students collect evidence, compare conditions
+          (water vs. salt/sugar solution), and build/revise particle models—supporting science practices and core life science ideas related to
+          <strong>structure & function</strong> and <strong>homeostasis</strong>.
+        </p>
+        <p style="margin-top: 10px;">
+          <strong>Student evidence products:</strong> observation table, initial model, revised model, field-journal explanation (mini-CER), and 3 check questions.
+        </p>
+      </div>
+
+      <div class="standards-selector">
+        <label for="standards-select">Select Standards Framework:</label>
+        <select id="standards-select" onchange="showStandards(this.value)">
+          <option value="">-- Choose Standards --</option>
+          <option value="ngss">NGSS (National)</option>
+          <option value="texas">Texas (TEKS)</option>
+          <option value="northcarolina">North Carolina</option>
+          <option value="washington">Washington</option>
+          <option value="mississippi">Mississippi</option>
+          <option value="ngssstates">Other NGSS-Adopting States (Quick Map)</option>
+          <option value="ccss_ela">Common Core (ELA) Connections</option>
+          <option value="iste">ISTE Standards (Optional)</option>
+        </select>
+      </div>
+
+      <!-- NGSS -->
+      <div id="ngss" class="standards-content">
+        <div class="standard-section">
+          <h2>Next Generation Science Standards (NGSS)</h2>
+
+          <div class="alignment-note">
+            This short lab aligns strongly to NGSS Practices (modeling, data) and CCCs (Structure & Function; Systems).
+            While osmosis is typically taught at the cell level, the lesson connects to how systems move materials to support functions.
+          </div>
+
+          <h3>Performance Expectations (PE)</h3>
+
+          <div class="standard-item">
+            <div class="standard-code">HS-LS1-2</div>
+            <div class="standard-description">
+              Develop and use a model to illustrate the hierarchical organization of interacting systems that provide specific functions within multicellular organisms.
+            </div>
+            <div class="lesson-mapping">
+              <strong>Lesson Alignment:</strong> Students develop and revise a particle model (water + solute + membrane) to explain a system-level function:
+              regulating movement of water/materials across a boundary. Revised model step directly supports “develop and use a model.”
+            </div>
+          </div>
+
+          <h3>Science & Engineering Practices (SEPs)</h3>
+          <div class="standard-item">
+            <div class="standard-code">SEP: Developing and Using Models</div>
+            <div class="standard-description">Develop, use, and revise models to describe, test, and predict more abstract phenomena.</div>
+            <div class="lesson-mapping"><strong>Lesson Alignment:</strong> Initial model → key idea card → revised model (students make learning visible).</div>
+          </div>
+
+          <div class="standard-item">
+            <div class="standard-code">SEP: Planning and Carrying Out Investigations</div>
+            <div class="standard-description">Plan and conduct an investigation to produce data to serve as the basis for evidence.</div>
+            <div class="lesson-mapping"><strong>Lesson Alignment:</strong> Students set up two conditions, observe over time, and record data in a table.</div>
+          </div>
+
+          <div class="standard-item">
+            <div class="standard-code">SEP: Analyzing and Interpreting Data</div>
+            <div class="standard-description">Analyze data to identify patterns and relationships and support explanations.</div>
+            <div class="lesson-mapping"><strong>Lesson Alignment:</strong> Students compare changes in two solutions (water vs. salt/sugar) to infer direction of net movement.</div>
+          </div>
+
+          <h3>Crosscutting Concepts (CCCs)</h3>
+          <div class="standard-item">
+            <div class="standard-code">CCC: Structure and Function</div>
+            <div class="standard-description">The way an object is shaped or structured determines many of its properties and functions.</div>
+            <div class="lesson-mapping"><strong>Lesson Alignment:</strong> Students explain how a membrane/boundary affects what can move through and what changes are observed.</div>
+          </div>
+
+          <div class="standard-item">
+            <div class="standard-code">CCC: Systems and System Models</div>
+            <div class="standard-description">A system can be described in terms of its components and their interactions.</div>
+            <div class="lesson-mapping"><strong>Lesson Alignment:</strong> Cup + raisin as interacting system; model identifies components (water, solute, membrane) and interactions (movement).</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Texas TEKS -->
+      <div id="texas" class="standards-content">
+        <div class="standard-section">
+          <h2>Texas Essential Knowledge and Skills (TEKS) — Biology</h2>
+
+          <div class="alignment-note">
+            This activity directly targets TEKS expectations related to homeostasis and cellular transport (diffusion/osmosis and related concepts).
+          </div>
+
+          <h3>Biology Student Expectation</h3>
+
+          <div class="standard-item">
+            <div class="standard-code">BIO.5.C</div>
+            <div class="standard-description">Investigate homeostasis through the cellular transport of molecules.</div>
+            <div class="lesson-mapping">
+              <strong>Lesson Alignment:</strong> Students compare water vs. salt/sugar solution conditions and explain net water movement (osmosis) as a mechanism that supports homeostasis.
+              Student products: observation table, model/revised model, field journal explanation.
+            </div>
+          </div>
+
+          <h3>How the PocketLab Cards Map</h3>
+          <ul>
+            <li><strong>Table Card:</strong> evidence for transport differences across conditions</li>
+            <li><strong>Draw Cards:</strong> model-based explanation of transport</li>
+            <li><strong>Field Journal:</strong> mechanism language (osmosis, solute, concentration gradient)</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- North Carolina -->
+      <div id="northcarolina" class="standards-content">
+        <div class="standard-section">
+          <h2>North Carolina Biology (2023 Science Standards)</h2>
+
+          <div class="alignment-note">
+            NC Biology standards are organized by strands and objectives. This lesson aligns most strongly to objectives involving
+            organelles/cell processes (model-based) and homeostasis (feedback/maintenance).
+          </div>
+
+          <h3>From Molecules to Organisms — Structures & Processes</h3>
+
+          <div class="standard-item">
+            <div class="standard-code">LS.Bio.1.3</div>
+            <div class="standard-description">Use models to explain how the structure of organelles determines its function and supports overall cell processes.</div>
+            <div class="lesson-mapping">
+              <strong>Lesson Alignment:</strong> Students build and revise a particle model showing how the membrane/boundary relates to movement of water and resulting cell-level changes.
+            </div>
+          </div>
+
+          <h3>Energy Use & Homeostasis</h3>
+
+          <div class="standard-item">
+            <div class="standard-code">LS.Bio.3.1</div>
+            <div class="standard-description">Carry out investigations to explain how homeostasis is maintained through feedback mechanisms.</div>
+            <div class="lesson-mapping">
+              <strong>Lesson Alignment:</strong> While this lab is not a full feedback loop unit, it provides a concrete entry point into homeostasis:
+              maintaining internal conditions through regulated movement of materials (water) across boundaries.
+            </div>
+          </div>
+
+          <h3>NC Practice Emphasis</h3>
+          <div class="standard-item">
+            <div class="standard-code">Embedded SEPs</div>
+            <div class="standard-description">NC emphasizes practices within objectives (investigation + modeling).</div>
+            <div class="lesson-mapping"><strong>Lesson Alignment:</strong> Notice/Wonder → investigation → model → revise → explanation.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Washington -->
+      <div id="washington" class="standards-content">
+        <div class="standard-section">
+          <h2>Washington State Science Learning Standards</h2>
+
+          <div class="alignment-note">
+            Washington’s science standards maintain the Next Generation Science Standards (NGSS) as the foundation, with additional state elements.
+            Therefore, NGSS alignment (models, investigations, structure/function) is the primary mapping for this lesson.
+          </div>
+
+          <h3>Primary Alignment (NGSS-based)</h3>
+
+          <div class="standard-item">
+            <div class="standard-code">HS-LS1-2 (NGSS foundation used in WA)</div>
+            <div class="standard-description">Develop and use models for systems that provide functions within organisms.</div>
+            <div class="lesson-mapping">
+              <strong>Lesson Alignment:</strong> Students build and revise models of water movement across a boundary and connect evidence to mechanism.
+            </div>
+          </div>
+
+          <h3>WA Emphasis: Practices & CCCs</h3>
+          <div class="standard-item">
+            <div class="standard-code">SEPs + CCCs</div>
+            <div class="standard-description">WA emphasizes using practices and CCCs to explain phenomena.</div>
+            <div class="lesson-mapping">
+              <strong>Lesson Alignment:</strong> SEP (models, investigations, data) + CCC (Structure & Function; Systems).
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mississippi -->
+      <div id="mississippi" class="standards-content">
+        <div class="standard-section">
+          <h2>Mississippi College- and Career-Readiness Standards for Science (Biology)</h2>
+
+          <div class="alignment-note">
+            Mississippi Biology includes explicit expectations for investigating membrane semi-permeability and modeling solute imbalances—an especially strong match for this activity.
+          </div>
+
+          <h3>Cell Membrane Transport & Homeostasis</h3>
+
+          <div class="standard-item">
+            <div class="standard-code">BIO.1D.1</div>
+            <div class="standard-description">
+              Plan and conduct investigations to prove that the cell membrane is semi-permeable, allowing it to maintain homeostasis with its environment through active and passive transport processes.
+            </div>
+            <div class="lesson-mapping">
+              <strong>Lesson Alignment:</strong> Students conduct a two-condition investigation (water vs. salt/sugar) and use evidence (size/texture change) to explain passive transport of water (osmosis).
+            </div>
+          </div>
+
+          <div class="standard-item">
+            <div class="standard-code">BIO.1D.2</div>
+            <div class="standard-description">
+              Develop and use models to explain how the cell deals with imbalances of solute concentration across the cell membrane (e.g., hypertonic, hypotonic, isotonic conditions).
+            </div>
+            <div class="lesson-mapping">
+              <strong>Lesson Alignment:</strong> Particle model + revised model step is a direct match. Optional extension: label cups as hypotonic/hypertonic relative to raisin contents.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Other NGSS-adopting states (quick map) -->
+      <div id="ngssstates" class="standards-content">
+        <div class="standard-section">
+          <h2>Other NGSS-Adopting States (Quick Map)</h2>
+
+          <div class="alignment-note">
+            Many states use NGSS directly or have NGSS-aligned standards (often with local numbering). If a state follows NGSS closely,
+            you can typically map this lesson using the same core alignment: <strong>HS-LS1-2 + SEPs (models/investigations/data) + CCC Structure & Function</strong>.
+          </div>
+
+          <h3>Use this alignment “bundle” for NGSS-based states</h3>
+          <div class="standard-item">
+            <div class="standard-code">NGSS Bundle</div>
+            <div class="standard-description">
+              HS-LS1-2 (modeling systems for functions) + SEP (Developing and Using Models; Planning and Carrying Out Investigations; Analyzing and Interpreting Data) + CCC (Structure & Function; Systems and System Models).
+            </div>
+            <div class="lesson-mapping">
+              <strong>Lesson Alignment:</strong> Students observe, collect evidence, develop a model, revise it with key terms, and explain the mechanism of osmosis.
+            </div>
+          </div>
+
+          <h3>Examples of states frequently using NGSS or NGSS-based standards (check local codes)</h3>
+          <ul>
+            <li>California (CA NGSS)</li>
+            <li>New Jersey</li>
+            <li>Illinois</li>
+            <li>Rhode Island</li>
+            <li>Vermont</li>
+            <li>Washington (NGSS foundation)</li>
+            <li>New York (NYSSLS is NGSS-based)</li>
+          </ul>
+
+          <div class="lesson-mapping">
+            <strong>Practical tip:</strong> If you share the state’s specific code list, we can drop exact state codes into this same template without changing the structure.
+          </div>
+        </div>
+      </div>
+
+      <!-- Common Core ELA -->
+      <div id="ccss_ela" class="standards-content">
+        <div class="standard-section">
+          <h2>Common Core State Standards (ELA) — Optional Connections</h2>
+
+          <div class="alignment-note">
+            Many districts like a crosswalk showing how science notebooks support writing/speaking skills. Use as needed.
+          </div>
+
+          <h3>Speaking & Listening (Grades 9–10)</h3>
+          <div class="standard-item">
+            <div class="standard-code">CCSS.ELA-LITERACY.SL.9-10.1</div>
+            <div class="standard-description">Initiate and participate effectively in a range of collaborative discussions.</div>
+            <div class="lesson-mapping"><strong>Lesson Alignment:</strong> Notice/Wonder share-out and model comparison discussions (pairs/teams/class).</div>
+          </div>
+
+          <h3>Writing</h3>
+          <div class="standard-item">
+            <div class="standard-code">CCSS.ELA-LITERACY.W.9-10.2</div>
+            <div class="standard-description">Write informative/explanatory texts to examine and convey complex ideas.</div>
+            <div class="lesson-mapping"><strong>Lesson Alignment:</strong> Field journal explanation (mini-CER) requires mechanism-focused explanatory writing.</div>
+          </div>
+
+          <div class="standard-item">
+            <div class="standard-code">CCSS.ELA-LITERACY.W.9-10.10</div>
+            <div class="standard-description">Write routinely over shorter time frames for a range of tasks, purposes, and audiences.</div>
+            <div class="lesson-mapping"><strong>Lesson Alignment:</strong> Short notebook responses and quick model annotations.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ISTE -->
+      <div id="iste" class="standards-content">
+        <div class="standard-section">
+          <h2>ISTE Standards for Students (Optional)</h2>
+
+          <div class="alignment-note">
+            Include if your implementation emphasizes digital notebooks, modeling tools, and evidence-based communication.
+          </div>
+
+          <h3>Knowledge Constructor</h3>
+          <div class="standard-item">
+            <div class="standard-code">ISTE 3.c</div>
+            <div class="standard-description">Curate information from digital resources to create collections of artifacts demonstrating meaningful connections.</div>
+            <div class="lesson-mapping"><strong>Lesson Alignment:</strong> Students create a set of artifacts (data table, models, explanation) demonstrating a coherent mechanism.</div>
+          </div>
+
+          <h3>Computational Thinker</h3>
+          <div class="standard-item">
+            <div class="standard-code">ISTE 5.a</div>
+            <div class="standard-description">Formulate problem definitions suited for technology-assisted methods such as data analysis and abstract models.</div>
+            <div class="lesson-mapping"><strong>Lesson Alignment:</strong> Students define a mechanism question and use models + data to support an explanation.</div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- End content -->
+  </div><!-- End container -->
+
+  <script>
+    function showStandards(value) {
+      const allContent = document.querySelectorAll('.standards-content');
+      allContent.forEach(content => content.classList.remove('active'));
+      if (value) {
+        const selectedContent = document.getElementById(value);
+        if (selectedContent) selectedContent.classList.add('active');
+      }
+    }
+  </script>
+</body>
+</html>
